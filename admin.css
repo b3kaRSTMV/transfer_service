@@ -18,6 +18,9 @@ input:focus { outline: 3px solid rgba(37,99,235,.18); border-color: #2563eb; }
 button { min-height: 48px; padding: 11px 20px; border: 0; border-radius: 11px; color: #fff; background: #2563eb; font-weight: 800; cursor: pointer; }
 button:disabled { cursor: wait; opacity: .65; }
 button.secondary { color: #263247; background: #e7ecf3; }
+button.success { color: #fff; background: #16834a; }
+button.danger { color: #b42318; background: #fee4e2; }
+button.compact { min-height: 40px; padding: 8px 14px; font-size: .82rem; }
 .message { min-height: 20px; margin: 0; font-size: .88rem; }
 .message.error { color: #b42318; }
 .message.success { color: #18723b; }
@@ -31,6 +34,24 @@ button.secondary { color: #263247; background: #e7ecf3; }
 .price-input-wrap { position: relative; }
 .price-input-wrap input { padding-right: 52px; text-align: right; font-weight: 700; }
 .price-input-wrap span { position: absolute; top: 50%; right: 12px; color: #7b8798; font-size: .8rem; transform: translateY(-50%); pointer-events: none; }
+.admin-reviews-section { margin-top: 70px; padding-top: 34px; border-top: 1px solid #dfe5ed; }
+.admin-section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 14px; }
+.admin-section-heading h2 { margin: 4px 0 8px; color: #0b1f3a; font-size: clamp(1.45rem, 3vw, 2rem); }
+.admin-section-heading p { margin: 0; }
+.admin-reviews { display: grid; gap: 14px; margin-top: 16px; }
+.admin-empty { padding: 28px; border: 1px dashed #cbd5e1; border-radius: 14px; background: #fff; text-align: center; }
+.admin-review { padding: 20px; border: 1px solid #dfe5ed; border-left: 5px solid #e5a900; border-radius: 14px; background: #fff; }
+.admin-review.is-approved { border-left-color: #22a35a; }
+.admin-review-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.admin-review-header > div { display: flex; min-width: 0; flex-direction: column; }
+.admin-review-header strong { color: #0b1f3a; }
+.admin-review-header span:not(.admin-review-stars) { margin-top: 3px; color: #647084; font-size: .82rem; overflow-wrap: anywhere; }
+.admin-review-stars { flex: 0 0 auto; color: #e5a900; letter-spacing: .05em; }
+.admin-review-text { margin: 16px 0 0; color: #344054; white-space: pre-line; overflow-wrap: anywhere; }
+.admin-review-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 15px; color: #7b8798; font-size: .76rem; }
+.review-status { padding: 4px 8px; border-radius: 999px; color: #7a4d00; background: #fff3c4; font-weight: 700; }
+.is-approved .review-status { color: #146c3b; background: #dcfce7; }
+.admin-review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .save-bar { position: fixed; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: flex-end; gap: 20px; padding: 14px max(16px, calc((100% - 1040px) / 2)); border-top: 1px solid #dfe5ed; background: rgba(255,255,255,.96); box-shadow: 0 -8px 24px rgba(11,31,58,.08); }
 @media (max-width: 600px) {
     .admin-shell { width: min(100% - 20px, 1040px); padding-top: 12px; }
@@ -39,5 +60,8 @@ button.secondary { color: #263247; background: #e7ecf3; }
     .panel { margin-top: 35px; padding: 24px 20px; }
     .editor-top { align-items: center; }
     .admin-row { grid-template-columns: 1fr 125px; gap: 10px; padding: 10px 12px; }
+    .admin-section-heading { align-items: stretch; flex-direction: column; }
+    .admin-section-heading button { align-self: flex-start; }
+    .admin-review-header { flex-direction: column; gap: 8px; }
     .save-bar { justify-content: space-between; }
 }

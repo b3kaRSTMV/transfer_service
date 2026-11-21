@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0b1f3a">
-    <title>Управление ценами — Transfer Tour Service</title>
+    <title>Управление сайтом — Transfer Tour Service</title>
     <link rel="icon" href="./img/logo-160.jpg" type="image/jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./admin.css">
+    <link rel="stylesheet" href="./admin.css?v=2">
 </head>
 <body>
     <main class="admin-shell">
@@ -41,12 +41,20 @@
                 <button id="logoutButton" class="secondary" type="button">Выйти</button>
             </div>
             <div id="priceGroups" class="admin-groups"></div>
+            <section class="admin-reviews-section">
+                <div class="admin-section-heading">
+                    <div><p class="eyebrow">Отзывы клиентов</p><h2>Проверка отзывов</h2><p>Новые отзывы не показываются на сайте, пока вы их не опубликуете.</p></div>
+                    <button id="refreshReviewsButton" class="secondary compact" type="button">Обновить</button>
+                </div>
+                <p id="adminReviewsMessage" class="message" role="status"></p>
+                <div id="adminReviews" class="admin-reviews"></div>
+            </section>
             <div class="save-bar"><p id="saveMessage" class="message" role="status"></p><button id="saveButton" type="button">Сохранить цены</button></div>
         </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
-    <script src="./admin.js"></script>
+    <script src="./admin.js?v=2"></script>
 </body>
 </html>

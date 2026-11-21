@@ -59,6 +59,15 @@
         "Связь 24/7": "Available 24/7", "Можно позвонить или написать в удобном мессенджере.": "Call or message us in your preferred messenger.",
         "Бронирование": "Booking", "Напишите маршрут — ответим со стоимостью": "Send your route and get a price",
         "Укажите откуда и куда ехать, дату, время и количество пассажиров.": "Tell us the pickup, destination, date, time and number of passengers.",
+        "Отзывы": "Reviews", "Отзывы клиентов": "Customer reviews", "Что говорят пассажиры": "What passengers say",
+        "Здесь публикуются отзывы клиентов после поездки.": "Reviews from customers are published here after their trips.",
+        "Ваше мнение": "Your feedback", "Оставить отзыв": "Leave a review",
+        "Регистрация не нужна.": "No registration required.",
+        "Имя": "Name", "Маршрут": "Route", "необязательно": "optional", "Ваша оценка": "Your rating", "Отзыв": "Review",
+        "Как вас зовут": "Your name", "Например, Бишкек — Каракол": "For example, Bishkek — Karakol",
+        "Расскажите, как прошла поездка": "Tell us about your trip", "Отправить отзыв": "Send review",
+        "5 звёзд": "5 stars", "4 звезды": "4 stars", "3 звезды": "3 stars", "2 звезды": "2 stars", "1 звезда": "1 star",
+        "Пока нет опубликованных отзывов. Вы можете оставить первый.": "There are no published reviews yet. You can leave the first one.",
         "Быстрый заказ": "Quick booking", "Написать": "Message", "Трансфер по Бишкеку и Кыргызстану.": "Transfers in Bishkek and across Kyrgyzstan.",
         "Бишкек, Кыргызстан": "Bishkek, Kyrgyzstan", "Вход для администратора": "Admin login"
     });
@@ -98,6 +107,15 @@
         "Связь 24/7": "全天候联系", "Можно позвонить или написать в удобном мессенджере.": "可通过电话或常用通讯软件联系我们。",
         "Бронирование": "预订", "Напишите маршрут — ответим со стоимостью": "发送路线，获取报价",
         "Укажите откуда и куда ехать, дату, время и количество пассажиров.": "请告知出发地、目的地、日期、时间和乘客人数。",
+        "Отзывы": "评价", "Отзывы клиентов": "客户评价", "Что говорят пассажиры": "乘客评价",
+        "Здесь публикуются отзывы клиентов после поездки.": "这里展示客户行程结束后的评价。",
+        "Ваше мнение": "您的意见", "Оставить отзыв": "留下评价",
+        "Регистрация не нужна.": "无需注册。",
+        "Имя": "姓名", "Маршрут": "路线", "необязательно": "选填", "Ваша оценка": "您的评分", "Отзыв": "评价内容",
+        "Как вас зовут": "您的姓名", "Например, Бишкек — Каракол": "例如：比什凯克 — 卡拉科尔",
+        "Расскажите, как прошла поездка": "请分享您的乘车体验", "Отправить отзыв": "提交评价",
+        "5 звёзд": "5星", "4 звезды": "4星", "3 звезды": "3星", "2 звезды": "2星", "1 звезда": "1星",
+        "Пока нет опубликованных отзывов. Вы можете оставить первый.": "暂时还没有已发布的评价。欢迎留下第一条评价。",
         "Быстрый заказ": "快速预订", "Написать": "发送消息", "Трансфер по Бишкеку и Кыргызстану.": "比什凯克及吉尔吉斯斯坦全境接送。",
         "Бишкек, Кыргызстан": "比什凯克，吉尔吉斯斯坦", "Вход для администратора": "管理员登录"
     });
@@ -164,8 +182,8 @@
         var node;
         while ((node = walker.nextNode())) translateTextNode(node);
 
-        document.querySelectorAll("[aria-label], [alt], [title]").forEach(function (element) {
-            ["aria-label", "alt", "title"].forEach(function (name) {
+        document.querySelectorAll("[aria-label], [alt], [title], [placeholder]").forEach(function (element) {
+            ["aria-label", "alt", "title", "placeholder"].forEach(function (name) {
                 if (element.hasAttribute(name) && !element.closest("[data-no-i18n]")) translateAttribute(element, name);
             });
         });
@@ -179,6 +197,7 @@
         document.title = pageMeta[currentLanguage].title;
         var description = document.querySelector('meta[name="description"]');
         if (description) description.content = pageMeta[currentLanguage].description;
+        window.dispatchEvent(new CustomEvent("tts:languagechange", {detail: {language: currentLanguage}}));
     }
 
     function start() {

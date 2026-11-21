@@ -16,9 +16,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./Index.css">
+    <link rel="stylesheet" href="./Index.css?v=3">
     <script src="./supabase-config.js"></script>
-    <script src="./i18n.js?v=2" defer></script>
+    <script src="./i18n.js?v=4" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -40,6 +40,7 @@
     </script>
     <!-- Yandex.Metrika counter -->
     <script src="./prices.js?v=2" defer></script>
+    <script src="./reviews.js?v=2" defer></script>
     <script>
         (function (m, e, t, r, i, k, a) {
             m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
@@ -73,7 +74,7 @@
                 <span>Transfer Tour Service</span>
             </a>
             <nav class="desktop-nav" aria-label="Основная навигация">
-                <a href="#services">Услуги</a><a href="#routes">Цены</a><a href="#fleet">Автомобили</a><a href="#contacts">Контакты</a>
+                <a href="#services">Услуги</a><a href="#routes">Цены</a><a href="#fleet">Автомобили</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
             </nav>
             <div class="language-switcher" data-no-i18n aria-label="Выбор языка">
                 <button type="button" data-language="ru" aria-pressed="true">RU</button>
@@ -178,6 +179,55 @@
             </div>
         </section>
 
+        <section id="reviews" class="section reviews-section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Отзывы</p>
+                    <h2>Что говорят пассажиры</h2>
+                    <p>Здесь публикуются отзывы клиентов после поездки.</p>
+                </div>
+                <div class="reviews-layout">
+                    <div class="reviews-content">
+                        <div id="reviewsList" class="reviews-grid" aria-live="polite"></div>
+                        <p id="reviewsEmpty" class="reviews-empty">Пока нет опубликованных отзывов. Вы можете оставить первый.</p>
+                    </div>
+                    <aside class="review-form-card">
+                        <p class="section-kicker">Ваше мнение</p>
+                        <h3>Оставить отзыв</h3>
+                        <p>Регистрация не нужна.</p>
+                        <form id="reviewForm" class="review-form">
+                            <div class="review-form-row">
+                                <label>Имя
+                                    <input id="reviewName" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" required placeholder="Как вас зовут">
+                                </label>
+                                <label>Маршрут <span class="optional-label">необязательно</span>
+                                    <input id="reviewRoute" name="route" type="text" maxlength="100" placeholder="Например, Бишкек — Каракол">
+                                </label>
+                            </div>
+                            <fieldset class="rating-fieldset">
+                                <legend>Ваша оценка</legend>
+                                <div class="rating-input">
+                                    <input id="rating5" name="rating" type="radio" value="5" checked><label for="rating5" title="5 звёзд">★</label>
+                                    <input id="rating4" name="rating" type="radio" value="4"><label for="rating4" title="4 звезды">★</label>
+                                    <input id="rating3" name="rating" type="radio" value="3"><label for="rating3" title="3 звезды">★</label>
+                                    <input id="rating2" name="rating" type="radio" value="2"><label for="rating2" title="2 звезды">★</label>
+                                    <input id="rating1" name="rating" type="radio" value="1"><label for="rating1" title="1 звезда">★</label>
+                                </div>
+                            </fieldset>
+                            <label>Отзыв
+                                <textarea id="reviewText" name="review" minlength="10" maxlength="700" required placeholder="Расскажите, как прошла поездка"></textarea>
+                            </label>
+                            <label class="review-honeypot" aria-hidden="true">Сайт
+                                <input id="reviewWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+                            </label>
+                            <button id="reviewSubmit" class="review-submit" type="submit">Отправить отзыв</button>
+                            <p id="reviewMessage" class="review-message" role="status" aria-live="polite"></p>
+                        </form>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
         <section class="section trust-section">
             <div class="container trust-layout">
                 <div class="trust-copy"><p class="section-kicker">Почему нам доверяют</p><h2>Спокойная поездка начинается с понятных условий</h2><p>Маршрут, время подачи и стоимость обсуждаем заранее. Во время поездки остаёмся на связи.</p><a href="tel:+996707000312" class="text-link" data-goal="phone_trust">Обсудить поездку <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
@@ -205,7 +255,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand"><a class="brand" href="#top"><img src="./img/logo-160.jpg" alt="" width="46" height="46"><span>Transfer Tour Service</span></a><p>Трансфер по Бишкеку и Кыргызстану.</p></div>
-            <div class="footer-links"><a href="#services">Услуги</a><a href="#routes">Цены</a><a href="#fleet">Автомобили</a></div>
+            <div class="footer-links"><a href="#services">Услуги</a><a href="#routes">Цены</a><a href="#fleet">Автомобили</a><a href="#reviews">Отзывы</a></div>
             <div class="footer-contacts"><a href="tel:+996707000312" data-goal="phone_footer">+996 707 000 312</a><a href="mailto:tts312kg@gmail.com">tts312kg@gmail.com</a><span>Бишкек, Кыргызстан</span></div>
         </div>
         <div class="container footer-bottom">

@@ -9,7 +9,11 @@
     var loginMessage = document.getElementById("loginMessage");
     var saveMessage = document.getElementById("saveMessage");
     var saveButton = document.getElementById("saveButton");
+    var adminReviews = document.getElementById("adminReviews");
+    var adminReviewsMessage = document.getElementById("adminReviewsMessage");
+    var refreshReviewsButton = document.getElementById("refreshReviewsButton");
     var rows = [];
+    var reviewRows = [];
 
     function showMessage(node, text, type) {
         node.textContent = text;
@@ -73,6 +77,96 @@
         });
     }
 
+    function formatReviewDate(value) {
+        try {
+            return new Intl.DateTimeFormat("ru-RU", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"}).format(new Date(value));
+        } catch (error) {
+            return "";
+        }
+    }
+
+    function renderReviews() {
+        adminReviews.innerHTML = "";
+        if (!reviewRows.length) {
+            var empty = document.createElement("p");
+            empty.className = "admin-empty";
+            empty.textContent = "Отзывов пока нет.";
+            adminReviews.appendChild(empty);
+            return;
+        }
+
+        reviewRows.forEach(function (review) {
+            var card = document.createElement("article");
+            card.className = "admin-review" + (review.approved ? " is-approved" : " is-pending");
+
+            var header = document.createElement("div");
+            header.className = "admin-review-header";
+            var person = document.createElement("div");
+            var name = document.createElement("strong");
+            name.textContent = review.name;
+            person.appendChild(name);
+            if (review.route) {
+                var route = document.createElement("span");
+                route.textContent = review.route;
+                person.appendChild(route);
+            }
+            var stars = document.createElement("span");
+            stars.className = "admin-review-stars";
+            stars.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+            header.append(person, stars);
+
+            var reviewText = document.createElement("p");
+            reviewText.className = "admin-review-text";
+            reviewText.textContent = review.review;
+
+            var meta = document.createElement("div");
+            meta.className = "admin-review-meta";
+            var status = document.createElement("span");
+            status.className = "review-status";
+            status.textContent = review.approved ? "Опубликован" : "Ожидает проверки";
+            var date = document.createElement("time");
+            date.dateTime = review.created_at;
+            date.textContent = formatReviewDate(review.created_at);
+            meta.append(status, date);
+
+            var actions = document.createElement("div");
+            actions.className = "admin-review-actions";
+            var toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = review.approved ? "secondary compact" : "success compact";
+            toggle.dataset.reviewId = review.id;
+            toggle.dataset.reviewAction = review.approved ? "hide" : "publish";
+            toggle.textContent = review.approved ? "Скрыть" : "Опубликовать";
+            var remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "danger compact";
+            remove.dataset.reviewId = review.id;
+            remove.dataset.reviewAction = "delete";
+            remove.textContent = "Удалить";
+            actions.append(toggle, remove);
+
+            card.append(header, reviewText, meta, actions);
+            adminReviews.appendChild(card);
+        });
+    }
+
+    async function loadReviews() {
+        refreshReviewsButton.disabled = true;
+        showMessage(adminReviewsMessage, "Загружаем отзывы…");
+        var result = await client.from("reviews").select("id,name,route,rating,review,approved,created_at").order("created_at", {ascending: false});
+        refreshReviewsButton.disabled = false;
+        if (result.error) {
+            showMessage(adminReviewsMessage, "Раздел отзывов ещё не подключён. Выполните файл supabase-reviews-setup.sql в Supabase.", "error");
+            reviewRows = [];
+            renderReviews();
+            return;
+        }
+        reviewRows = result.data || [];
+        renderReviews();
+        var pending = reviewRows.filter(function (review) { return !review.approved; }).length;
+        showMessage(adminReviewsMessage, pending ? "Новых отзывов на проверку: " + pending : "Новых отзывов на проверку нет.", pending ? "" : "success");
+    }
+
     async function loadEditor() {
         var result = await client.from("prices").select("id,category,name,price,sort_order").order("sort_order");
         if (result.error) throw result.error;
@@ -80,6 +174,7 @@
         renderEditor();
         loginPanel.hidden = true;
         editorPanel.hidden = false;
+        await loadReviews();
     }
 
     if (!config.url || !config.anonKey || !window.supabase) {
@@ -124,5 +219,27 @@
         if (result.error) return showMessage(saveMessage, "Не удалось сохранить: " + result.error.message, "error");
         rows = updates;
         showMessage(saveMessage, "Готово. Цены на сайте обновлены.", "success");
+    });
+
+    refreshReviewsButton.addEventListener("click", loadReviews);
+
+    adminReviews.addEventListener("click", async function (event) {
+        var button = event.target.closest("[data-review-action]");
+        if (!button) return;
+        var id = Number(button.dataset.reviewId);
+        var action = button.dataset.reviewAction;
+        if (action === "delete" && !window.confirm("Удалить этот отзыв без возможности восстановления?")) return;
+
+        button.disabled = true;
+        showMessage(adminReviewsMessage, action === "delete" ? "Удаляем отзыв…" : "Сохраняем…");
+        var result;
+        if (action === "delete") result = await client.from("reviews").delete().eq("id", id);
+        else result = await client.from("reviews").update({approved: action === "publish"}).eq("id", id);
+
+        if (result.error) {
+            button.disabled = false;
+            return showMessage(adminReviewsMessage, "Не удалось выполнить действие: " + result.error.message, "error");
+        }
+        await loadReviews();
     });
 })();
