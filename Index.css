@@ -120,7 +120,7 @@ button, input, textarea, select { font: inherit; }
 .light-heading h2 { color: #fff; }
 .light-heading > p:last-child { color: #9cacbf; }
 .light-heading .section-kicker, .routes-section .section-kicker { color: var(--amber-400); }
-.popular-routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.popular-routes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .route-card {
     display: flex;
     min-height: 190px;
@@ -149,6 +149,7 @@ button, input, textarea, select { font: inherit; }
 .price-table div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid #edf0f4; font-size: .88rem; }
 .price-table strong { color: var(--navy-900); white-space: nowrap; }
 .price-group--issyk-north { color: #fff; border-color: #3b82f6; background: #2563eb; }
+.price-group--chuy { color: #253047; border-color: #cbd5e1; background: #e5e7eb; }
 .price-group--green-light { color: #21310b; border-color: #8fc72c; background: #a3e635; }
 .price-group--issyk-south { color: var(--navy-900); border-color: #7db7f5; background: #93c5fd; }
 .price-group--naryn { color: #332317; border-color: #c9a27e; background: #d7b594; }
@@ -163,18 +164,22 @@ button, input, textarea, select { font: inherit; }
 .price-group--issyk-north .price-table div,
 .price-group--talas .price-table div { border-color: rgba(255, 255, 255, .22); }
 .price-group--issyk-south .price-group-heading,
+.price-group--chuy .price-group-heading,
 .price-group--green-light .price-group-heading,
 .price-group--naryn .price-group-heading,
 .price-group--south .price-group-heading { color: inherit; }
 .price-group--issyk-south .price-group-heading span,
+.price-group--chuy .price-group-heading span,
 .price-group--green-light .price-group-heading span,
 .price-group--naryn .price-group-heading span,
 .price-group--south .price-group-heading span { color: rgba(23, 32, 51, .72); }
 .price-group--issyk-south .price-table strong,
+.price-group--chuy .price-table strong,
 .price-group--green-light .price-table strong,
 .price-group--naryn .price-table strong,
 .price-group--south .price-table strong { color: inherit; }
 .price-group--issyk-south .price-table div,
+.price-group--chuy .price-table div,
 .price-group--green-light .price-table div,
 .price-group--naryn .price-table div,
 .price-group--south .price-table div { border-color: rgba(23, 32, 51, .16); }
@@ -238,11 +243,15 @@ button, input, textarea, select { font: inherit; }
 .trust-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 80px; }
 .trust-copy h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
 .text-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--blue-600); font-weight: 800; }
-.trust-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.trust-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .trust-list article { display: flex; min-height: 178px; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; }
 .trust-list article > i { display: grid; width: 42px; height: 42px; border-radius: 12px; color: var(--navy-900); background: var(--amber-400); place-items: center; }
 .trust-list h3 { color: var(--navy-900); font-size: 1rem; }
 .trust-list p { margin-top: 5px; color: var(--muted); font-size: .86rem; }
+.trust-list .documentation-card { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--navy-900), #174c82); box-shadow: 0 14px 34px rgba(11,31,58,.16); }
+.trust-list .documentation-card > i { color: var(--navy-900); background: var(--amber-400); }
+.trust-list .documentation-card h3 { color: #fff; font-size: 1.08rem; }
+.trust-list .documentation-card p { color: rgba(255,255,255,.82); font-size: .92rem; }
 
 /* Contact */
 .contact-section { background: #fff; }
