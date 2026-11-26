@@ -187,7 +187,7 @@ button, input, textarea, select { font: inherit; }
 
 /* Fleet */
 .fleet-section { background: #fff; }
-.fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.fleet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .fleet-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow); }
 .fleet-card img { width: 100%; height: 260px; object-fit: cover; }
 .fleet-card figcaption { display: flex; flex-direction: column; padding: 20px 22px 22px; }
@@ -285,6 +285,7 @@ button, input, textarea, select { font: inherit; }
     .header-inner { grid-template-columns: 1fr auto auto; }
     .desktop-nav { display: none; }
     .service-grid, .popular-routes { grid-template-columns: 1fr 1fr; }
+    .fleet-grid { grid-template-columns: 1fr 1fr; }
     .featured-service { grid-column: span 2; }
     .trust-layout { gap: 40px; }
     .price-groups { column-count: 1; }
